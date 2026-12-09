@@ -1,0 +1,36 @@
+# macOS metadata
+._*
+.DS_Store
+
+# Python environments, caches, and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.venv
+.venv_new
+*.egg-info/
+*.whl
+
+# Local configuration and logs
+.env
+.env.*
+.specstory/
+*.log
+
+# Local datasets and model weights
+/models/
+/RL/data/
+/RL/verl/data/
+/RL/verl/gen_data/
+/SFT/LlamaFactory/data/material_stage1/
+/SFT/LlamaFactory/data/material_stage2/
+/SFT/LlamaFactory/data/material_stage2_raw/
+
+# Training and evaluation outputs
+/RL/verl/checkpoints/
+/RL/verl/model_rl_*/
+/SFT/LlamaFactory/saves/
+wandb/

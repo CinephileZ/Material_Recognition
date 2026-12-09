@@ -1,0 +1,27 @@
+data_sources:
+  - vendor
+
+pred_paths:
+  # - /mnt/data/results/qwen3-vl-4b-material-sft/data/generate_prediction.jsonl
+  - /mnt/data/results/qwen3-vl-4b-material-rl/data/generate_prediction.jsonl
+  # - /mnt/data/results/qwen3-vl-4b-material-acc_prior/data/generate_prediction.jsonl
+  # - /mnt/data/results/qwen3-vl-4b-material-even/data/generate_prediction.jsonl
+  # - /mnt/data/results/qwen3-vl-4b-instruct/data/generate_prediction.jsonl
+
+model_name:
+  - /vol_models/qwen3-vl-8b-instruct
+
+startup_timeout: 600
+eval_concurrency: 8
+
+vllm:
+  dtype: auto
+  host: 127.0.0.1
+  port: 2233
+  max_model_len: 5000
+  gpu_memory_utilization: 0.90
+  tensor_parallel_size: 1
+  max_num_seqs: 32
+
+extra:
+  final_answer_only: false

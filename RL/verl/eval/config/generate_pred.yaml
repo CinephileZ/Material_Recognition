@@ -1,0 +1,51 @@
+# generate_pred configuration (flat keys expected by script)
+# Put values here; the script reads this YAML and populates args.
+
+# Path to parquet dataset
+parquet:
+  - /mnt/data/samples.parquet
+
+# Output jsonl file
+out: /mnt/data/results
+
+# Model checkpoint path or HF id
+model:
+  # - /mnt/models/qwen3-vl-4b-material-sft
+  - /mnt/models/qwen3-vl-4b-material-rl
+  # - /mnt/models/qwen3-vl-4b-material-acc_prior
+  # - /mnt/models/qwen3-vl-4b-material-even
+  # - /mnt/models/qwen3-vl-4b-instruct
+
+
+# Tensor parallel / memory settings
+tp: 1
+gpu_mem: 0.85
+max_model_len: 16384
+
+# Sampling params
+max_tokens: 4096
+temperature: 0.0
+top_p: 1.0
+
+# Runtime / batching
+batch: 16
+limit: 500
+rank: 0
+world_size: 1
+
+# Image saving and drawing controls
+# save_image: whether to save the (first) image from each sample
+# save_image_dir:
+#   - relative path (e.g. images): saved under each generate_prediction.jsonl directory
+#   - absolute path: saved to that absolute directory
+#   - empty or auto: defaults to <jsonl_dir>/images
+# draw_point: whether to draw predicted point on saved images
+# draw_bbox: whether to draw label bbox on saved images
+save_image: true
+draw_point: false
+draw_bbox: false
+save_image_dir: "images"
+
+# Optional: override CUDA visible devices via env if needed
+# cuda_visible_devices: "0"
+

@@ -1,0 +1,11 @@
+# Inference and evaluation on Linux, in Modal or on your own GPU server
+huggingface-hub==0.36.0
+vllm==0.11.0
+torch==2.8.0
+transformers==4.57.1
+safetensors==0.7.0
+pandas==2.3.3
+pyarrow==22.0.0
+pillow==11.3.0
+PyYAML==6.0.3
+numpy==1.26.4
